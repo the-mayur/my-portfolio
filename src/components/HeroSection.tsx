@@ -14,6 +14,7 @@ const TYPING_ROLES = [
   'Embedded Systems Builder',
   'Custom PCB Designer',
   'IoT & Hardware Integrator',
+  'Power Electronics Engineer',
   'FastAPI & GenAI Developer',
 ];
 
