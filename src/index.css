@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-black: #05080b;
+  --color-brand-slate: #0e1a24;
+  --color-brand-cyan: #00b4f0;
+  --color-brand-white: #ffffff;
+}
+
+@layer base {
+  html {
+    background-color: #f4faff;
+    color: #05080b;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #f4faff;
+  }
+
+  .custom-ic-cursor,
+  .custom-ic-cursor * {
+    cursor: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle cyan blueprint grid matching the #00B4F0 accent */
+.pcb-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 180, 240, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 180, 240, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Crisp White card with Slate (#0E1A24) depth shadow */
+.pcb-card {
+  background: #ffffff;
+  border: 1px solid rgba(14, 26, 36, 0.12);
+  box-shadow: 0 14px 36px rgba(14, 26, 36, 0.07);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pcb-card:hover {
+  border-color: rgba(0, 180, 240, 0.55);
+  box-shadow: 0 18px 44px rgba(0, 180, 240, 0.14);
+}
+
+@keyframes traceFlow {
+  from {
+    stroke-dashoffset: 140;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-trace-flow {
+  stroke-dasharray: 10 14;
+  animation: traceFlow 3.4s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-trace-flow,
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #eaf6ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #0e1a24;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00b4f0;
+}
